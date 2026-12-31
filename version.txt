@@ -1,3 +1,6 @@
-1.5
-1669B0F05D212D657D7686660318E4E1377907A93AC9793DE32FA32E054CD802
--  New: pick the folder to sort on the Organize tab itself. Before, it could only be picked in step 1 on the left, and the tab did not show which folder it was.
+1.6
+FD77A2B5660C148B6E1D1606B47D50A6A0EDF6209CD89A8FFB1BE5ADA8A2E16F
+-  New: work on only your photos, or only your videos. Set "Look for" in step 1, and the app scans, shows, moves, puts back, copies and sorts just those. The others are left alone, and what an earlier scan found of them is kept.
+-  New: the Organize tab can sort photos and videos apart, into a Photos folder and a Videos folder, each with its own folders by date, trip or theme.
+-  Better: the short film of a live photo now always goes with its photo, also when only photos or only videos are copied.
+-  Fixed: after sorting, a photo and a video from the same second could get the same name and look like a live photo.
