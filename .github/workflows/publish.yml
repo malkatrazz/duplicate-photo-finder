@@ -1,10 +1,13 @@
-# The button that puts a new version online: Actions, "Put the new version online", Run workflow.
+# Puts a new version online: by itself when a merge into main changes online.txt, or with the button under Actions, "Put the new version online", Run workflow.
 # The files of the new version wait in the branch "files". First exactly that app is opened on a real Windows PC. Only if that works does it go online.
 # Installed copies offer the version as soon as this has run. A pull request only runs the check and puts nothing online.
 # Both jobs run on Mike's Windows PC MAHome (self-hosted runner mahome-duplicate-photo-finder), so they use no GitHub Actions minutes.
 name: Put the new version online
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [online.txt]   # the version that should be online
   pull_request:
 permissions:
   contents: read
@@ -45,7 +48,7 @@ jobs:
   publish:
     name: Publish
     needs: check
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request'
     permissions:
       contents: write
     runs-on: [self-hosted, windows, mahome]
@@ -61,6 +64,10 @@ jobs:
         run: |
           version=$(sed -n 1p version.txt)
           [[ $version =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::version.txt does not start with a version number."; exit 1; }
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            asked=$(gh api "repos/$GITHUB_REPOSITORY/contents/online.txt?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw" | tr -d '\r\n')
+            [ "$asked" = "$version" ] || { echo "::error::online.txt asks for version $asked, but the branch files holds $version."; exit 1; }
+          fi
           # Installed copies only take an app with exactly this SHA-256
           have=$(sha256sum Duplicate-Photo-Finder.exe | cut -c1-64)
           [ "${have^^}" = "$(sed -n 2p version.txt)" ] || { echo "::error::The app is not the one version.txt was made for."; exit 1; }
