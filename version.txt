@@ -1,0 +1,7 @@
+1.4
+2296260F9809EBAB8E7F7928807802DA27254B9B6ADA3D35FFA74AA3B2A5C5A8
+-  New: the Organize tab suggests new folders for your photos and videos: by date, by date with your trips and events, or by theme. Rename, merge and move the folders as you like, then copy one of each into them. The originals are not moved or changed.
+-  New: or sort them where they are, on the same drive. Extra copies go to Moved Duplicates, pictures that belong to programs stay, and "Undo last sort" puts every file back.
+-  New: trips and events are found from the date, the place and the folder names you gave, and trips get the name of the place.
+-  New: a small AI can look at the pictures. It sorts everyday photos by what is on them, such as beach, dogs, food or documents, and gives events a name, such as birthday or concert. It is downloaded once (79 MB) and runs on your PC. Your photos are never sent anywhere.
+-  New: copies can get a new name from the date, the time and the folder. A raw file, its JPG and its edits (.xmp, .aae) keep the same name.
