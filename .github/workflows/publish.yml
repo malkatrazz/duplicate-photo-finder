@@ -1,0 +1,66 @@
+# The button that puts a new version online: Actions, "Put the new version online", Run workflow.
+# The files of the new version wait in the branch "files". First exactly that app is opened on a real Windows PC. Only if that works does it go online.
+# Installed copies offer the version as soon as this has run. A pull request only runs the check and puts nothing online.
+name: Put the new version online
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Open the app on Windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: files
+      - name: Check the files and open the app
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = "$PWD\Duplicate-Photo-Finder.exe"; $lines = [IO.File]::ReadAllLines("$PWD\version.txt")
+          if ((Get-FileHash $exe).Hash -ne $lines[1]) { throw 'The app is not the one version.txt was made for.' }
+          $app = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe))
+          $version = $app.GetType('Dupes').GetField('AppVersion').GetValue($null)
+          if ($version -ne $lines[0]) { throw "The app is version $version, but version.txt says $($lines[0])." }
+          $eyes = $app.GetType('Dupes+Eyes'); $all = [Reflection.BindingFlags]'Static,Public,NonPublic'
+          $pack = $eyes.GetField('Pack', $all).GetValue($null)
+          if ((Get-FileHash $pack).Hash -ne $eyes.GetField('PackHash', $all).GetValue($null)) { throw "$pack is not the file this app was made for." }
+          $p = Start-Process $exe -PassThru
+          for ($i = 0; $i -lt 60 -and -not $p.HasExited -and $p.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh() }
+          if ($p.HasExited -or $p.MainWindowHandle -eq 0) { throw 'The app did not open its window.' }
+          $title = $p.MainWindowTitle; Start-Sleep 5; $p.Refresh()
+          if ($p.HasExited -or -not $p.Responding -or -not $title.StartsWith('Duplicate Photo')) { throw "The app does not work. Its window says: $title" }
+          [void]$p.CloseMainWindow()
+          if (-not $p.WaitForExit(10000)) { $p.Kill(); throw 'The app did not close.' }
+          if ($p.ExitCode) { throw "The app ended with code $($p.ExitCode)." }
+          "Version $version opened, answered and closed. Window: $title"
+  publish:
+    name: Publish
+    needs: check
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: files
+      - name: Check the files and put them online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 1p version.txt)
+          [[ $version =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::version.txt does not start with a version number."; exit 1; }
+          # Installed copies only take an app with exactly this SHA-256
+          have=$(sha256sum Duplicate-Photo-Finder.exe | cut -c1-64)
+          [ "${have^^}" = "$(sed -n 2p version.txt)" ] || { echo "::error::The app is not the one version.txt was made for."; exit 1; }
+          if gh release view "v$version" > /dev/null 2>&1; then echo "::error::Version $version is already online."; exit 1; fi
+          tail -n +3 version.txt > notes.txt
+          gh release create "v$version" Duplicate-Photo-Finder.exe version.txt Photo-AI-*.zip --target main --title "Version $version" --notes-file notes.txt
+          echo "Version $version is online. Installed copies offer it the next time they start." >> "$GITHUB_STEP_SUMMARY"
