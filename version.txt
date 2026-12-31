@@ -1,6 +1,8 @@
-1.6
-FD77A2B5660C148B6E1D1606B47D50A6A0EDF6209CD89A8FFB1BE5ADA8A2E16F
--  New: work on only your photos, or only your videos. Set "Look for" in step 1, and the app scans, shows, moves, puts back, copies and sorts just those. The others are left alone, and what an earlier scan found of them is kept.
--  New: the Organize tab can sort photos and videos apart, into a Photos folder and a Videos folder, each with its own folders by date, trip or theme.
--  Better: the short film of a live photo now always goes with its photo, also when only photos or only videos are copied.
--  Fixed: after sorting, a photo and a video from the same second could get the same name and look like a live photo.
+1.7
+2161ED1D17E9C3870E4A3E977453E50C3984E7215E52C6B5895FE6AB34669AD2
+-  New layout: your library is at the top, for the whole app, and there is one tab for each thing you can do: Remove duplicates, Organize, Add new photos and History. The big button at the bottom is always the next step.
+-  New: Add new photos. Drop a folder on the window, or click a phone, card or old drive that is plugged in. The app compares it with your library first and copies only what is new, into folders by date and trips or into one new folder. Comparing can be turned off. Nothing is changed on the phone, card or drive.
+-  New: History shows everything the app did. Undo a sort, put extra copies back, or go on with a copy that was stopped.
+-  New: the list of duplicates shows small pictures, and with "Keep the other one" you choose which copy stays. Later scans remember it.
+-  Better: on spinning and USB drives the app now reads one file at a time by itself, which is quicker there.
+-  Moved: Copy elsewhere is now "Copy to another drive" on the Organize tab. The totals and charts are under the button with the three dots on Remove duplicates.
