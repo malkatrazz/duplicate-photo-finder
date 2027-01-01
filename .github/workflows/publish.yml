@@ -34,9 +34,11 @@ jobs:
           $app = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe))
           $version = $app.GetType('Dupes').GetField('AppVersion').GetValue($null)
           if ($version -ne $lines[0]) { throw "The app is version $version, but version.txt says $($lines[0])." }
-          $eyes = $app.GetType('Dupes+Eyes'); $all = [Reflection.BindingFlags]'Static,Public,NonPublic'
-          $pack = $eyes.GetField('Pack', $all).GetValue($null)
-          if ((Get-FileHash $pack).Hash -ne $eyes.GetField('PackHash', $all).GetValue($null)) { throw "$pack is not the file this app was made for." }
+          $all = [Reflection.BindingFlags]'Static,Public,NonPublic'
+          foreach ($name in 'Eyes', 'Faces') {   # the AI for pictures, and the one for faces
+            $part = $app.GetType("Dupes+$name"); $pack = $part.GetField('Pack', $all).GetValue($null)
+            if ((Get-FileHash $pack).Hash -ne $part.GetField('PackHash', $all).GetValue($null)) { throw "$pack is not the file this app was made for." }
+          }
           $p = Start-Process $exe -PassThru
           for ($i = 0; $i -lt 60 -and -not $p.HasExited -and $p.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh() }
           if ($p.HasExited -or $p.MainWindowHandle -eq 0) { throw 'The app did not open its window.' }
