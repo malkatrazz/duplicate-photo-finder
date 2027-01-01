@@ -1,6 +1,7 @@
-2.1
-D140483BA97C4C9138199FE8BE5F92C6C4AE9F735C05985831C11AB77F0AE4FB
--  New: on the Library tab, a double click on a picture shows the file in its folder. A right click shows its path, and can copy the path or open the photo.
--  Fixed: "Photos" and "Videos" at the top were grayed out while a job was running. Now you can always switch. The job goes on as it started.
--  Better: while "Bring up to date" runs, your pictures and the extra copies it found appear before the AI starts, so you can look around and search in the meantime.
+2.2
+2568E257714E2A9392179AB290D4EECCCFDD180B5528E1340AF7893A5C790773
+-  Better: the app opens much faster. Your library is there right away, as you left it, and the app looks for new files in the background. The first time you open a library it still has to look at all of it.
+-  Better: the window keeps reacting while a large library opens, while you change tabs, and when you switch between photos and videos.
+-  Better: the small pictures appear sooner, and the next ones are made while you look at the first.
+-  Better: adding photos from a fast drive takes a little less time. From a memory card, the card itself sets the pace. Every copy is still compared with its original.
 
