@@ -1,6 +1,9 @@
-1.9
-226BB57D58E32AE925CF7F4F37F10C110AE1741B80D1EB21C21C997BF5CF9CD1
--  New: the People tab finds the faces on your photos and puts the ones of one person together. Type a name for the people you know. If a face is with the wrong person, click it, then "Not this person".
--  New: on the Organize tab, "Person" suggests a folder for everyone with a name, and for two or three people who are often together. Photos without them go by date and trips. You can sort them where they are or copy them, and undo it, like the other folders.
--  The AI for faces is downloaded once (40 MB) and runs on your PC. Your photos are never sent anywhere. "Forget all faces" on the People tab deletes everything it found, and the names.
+2.0
+D1F79BED6067A65AABADC4BFFEDDD483010F0579CDC2284D2E2BCC1EC04BB1BB
+-  New: the app opens with a Library tab. It shows what there is to do: new files, extra copies, people without a name, and photos without a date.
+-  New: search your library. Type a person, a year or month, a place, a trip or what is on the picture, such as "Mom 2019 beach", or pick them from the lists. Click a picture to see when and where it was taken, and double-click to open it.
+-  New: "Bring up to date" does the work in one go. It compares new files, reads dates and places, and with the tick it also lets the AI on your PC look for faces and themes. It moves nothing.
+-  New: the app notices files that came in since the last scan, and says when that scan was. Before, an old result looked as if it was still true.
+-  New: on Remove duplicates, "Always..." picks a folder whose copy always stays, such as your sorted folders instead of a backup. It counts for the whole list and for later scans.
+-  Better: new photos go into the same kind of folders as your library was sorted into. You can also choose: by date and trips, by date, by theme, by person, or one new folder.
 
