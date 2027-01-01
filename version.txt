@@ -1,8 +1,6 @@
-1.7
-2161ED1D17E9C3870E4A3E977453E50C3984E7215E52C6B5895FE6AB34669AD2
--  New layout: your library is at the top, for the whole app, and there is one tab for each thing you can do: Remove duplicates, Organize, Add new photos and History. The big button at the bottom is always the next step.
--  New: Add new photos. Drop a folder on the window, or click a phone, card or old drive that is plugged in. The app compares it with your library first and copies only what is new, into folders by date and trips or into one new folder. Comparing can be turned off. Nothing is changed on the phone, card or drive.
--  New: History shows everything the app did. Undo a sort, put extra copies back, or go on with a copy that was stopped.
--  New: the list of duplicates shows small pictures, and with "Keep the other one" you choose which copy stays. Later scans remember it.
--  Better: on spinning and USB drives the app now reads one file at a time by itself, which is quicker there.
--  Moved: Copy elsewhere is now "Copy to another drive" on the Organize tab. The totals and charts are under the button with the three dots on Remove duplicates.
+1.8
+1D83CD920BCEFDCA6E7535923BC68464431BFF2C064FFE6C78255D20F5BFDEBD
+-  New: on the Organize tab, "Copy to a new folder" copies one of each photo and video into new folders on the same drive, such as D:\Organized photos. Your library can be the whole drive. The originals stay where they are, and the repeats are left out.
+-  New: later scans know that folder is a copy you made, so its files are not listed as duplicates. Delete the originals one day, and the app goes on with the copy.
+-  New: before a copy starts, the app shows how much room it needs and how much is free.
+-  New: a "Check for updates" button at the top of the window. The app still looks by itself when it starts, and now also once a day while it stays open. When there is a newer version, the button becomes "Update".
